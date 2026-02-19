@@ -1,0 +1,162 @@
+/* --- CSS Variables --- */
+:root {
+    --bg-dark: #0a0a0a;
+    --text-light: #f4f4f4;
+    --accent-green: #4ade80;
+    --glass-bg: rgba(10, 10, 10, 0.6);
+    --glass-border: rgba(255, 255, 255, 0.1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: var(--bg-dark);
+    color: var(--text-light);
+    overflow-x: hidden;
+}
+
+/* --- Smart Preloader --- */
+#preloader {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background-color: var(--bg-dark);
+    z-index: 9999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: opacity 0.8s ease;
+}
+
+.loader-content { width: 80%; max-width: 400px; text-align: center; }
+#loading-text { margin-bottom: 15px; font-weight: 300; letter-spacing: 2px; }
+
+.progress-bar-container {
+    width: 100%; height: 6px;
+    background: #222; border-radius: 10px; overflow: hidden;
+}
+#progress-bar {
+    width: 0%; height: 100%;
+    background: var(--accent-green);
+    transition: width 0.1s linear;
+}
+
+/* --- Glassmorphism Header --- */
+.glass-header {
+    position: fixed;
+    top: 0; left: 0; width: 100%;
+    padding: 20px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--glass-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--glass-border);
+    z-index: 100;
+}
+
+.logo { font-size: 1.5rem; font-weight: bold; }
+.logo span { color: var(--accent-green); }
+
+nav a {
+    color: var(--text-light); text-decoration: none;
+    margin-left: 20px; font-size: 1rem; transition: color 0.3s;
+}
+nav a:hover { color: var(--accent-green); }
+
+/* --- Scroll Wrapper & Sticky Hero --- */
+.scroll-wrapper {
+    height: 400vh; /* স্ক্রল করার জন্য লম্বা জায়গা (197 ফ্রেমের জন্য পারফেক্ট) */
+    position: relative;
+}
+
+.sticky-hero {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+}
+
+.hero-content {
+    width: 90%; max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 50px;
+}
+
+/* Text Section */
+.text-box { flex: 1; }
+.text-box h1 { font-size: 4rem; line-height: 1.1; margin-bottom: 20px; }
+.highlight { color: var(--accent-green); }
+.text-box p { font-size: 1.2rem; color: #ccc; margin-bottom: 30px; line-height: 1.6; }
+
+.cta-btn {
+    padding: 15px 30px; font-size: 1.1rem; font-weight: bold;
+    color: var(--bg-dark); background: var(--accent-green);
+    border: none; border-radius: 30px; cursor: pointer;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+.cta-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(74, 222, 128, 0.3);
+}
+
+/* --- The Magic Box (Canvas) --- */
+.canvas-box {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+canvas {
+    width: 100%;
+    max-width: 450px; /* ক্যানভাস ছোট এবং স্মার্ট সাইজ */
+    border-radius: 20px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8), 0 0 40px rgba(74, 222, 128, 0.15); /* Drop Shadow */
+    object-fit: contain;
+}
+
+/* --- Normal Sections (Menu) --- */
+.normal-section {
+    padding: 100px 5%;
+    background-color: #111;
+    min-height: 100vh;
+}
+.container { max-width: 1200px; margin: 0 auto; text-align: center; }
+.normal-section h2 { font-size: 2.5rem; margin-bottom: 40px; color: var(--accent-green); }
+
+.menu-grid {
+    display: flex; justify-content: center; gap: 30px; flex-wrap: wrap;
+}
+.menu-item {
+    background: #1a1a1a; padding: 40px; border-radius: 15px;
+    width: 300px; text-align: center;
+    border: 1px solid #333; transition: transform 0.3s;
+}
+.menu-item:hover { transform: translateY(-10px); }
+.menu-item h3 { margin-bottom: 10px; }
+.menu-item p { color: var(--accent-green); font-size: 1.5rem; font-weight: bold; }
+
+/* --- Footer --- */
+footer {
+    background: #050505; text-align: center; padding: 30px;
+    border-top: 1px solid #222;
+}
+
+/* --- Responsive Design (Mobile) --- */
+@media (max-width: 768px) {
+    .hero-content { flex-direction: column; text-align: center; padding-top: 100px; }
+    .text-box h1 { font-size: 2.5rem; }
+    .canvas-box { margin-top: 30px; }
+    canvas { max-width: 300px; }
+}
